@@ -1,0 +1,40 @@
+#alerts
+{
+    position: fixed;
+    left: 0;
+    top: 5px;
+    width: 99%;
+    z-index: 1;
+}
+.alerts
+{
+    margin-bottom: 5px;
+    padding: 5px;
+    font-weight: bold;
+    text-align: center;
+    border-radius: 10px;
+}
+.alerts.success
+{
+    color: #006400;
+    background-color: #90EE90;
+    box-shadow: 0 0 5px #006400;
+}
+.alerts.error
+{
+    color: #FBFBFB;
+    background-color: #D9473A;
+    box-shadow: 0 0 5px #A60000;
+}
+.alerts.warning
+{
+    color: #826200;
+    background-color: #FFD15B;
+    box-shadow: 0 0 5px #826200;
+}
+.alerts.information
+{
+    color: black;
+    background-color: white;
+    box-shadow: 0 0 5px black;
+}

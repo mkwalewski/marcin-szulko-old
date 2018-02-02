@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow" />
+
+    <title>Panel Administracyjny - Logowanie</title>
+
+    <!-- Favicon -->
+    <link rel="icon shortcut" href="{{ asset('dental1.jpg') }}">
+
+    <link href="{{ asset('baza/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('baza/font-awesome/css/font-awesome.css') }}" rel="stylesheet">
+
+    <link href="{{ asset('baza/css/animate.css') }}" rel="stylesheet">
+    <link href="{{ asset('baza/css/style.css') }}" rel="stylesheet">
+
+</head>
+
+<body class="gray-bg">
+
+<div class="middle-box text-center loginscreen animated fadeInDown">
+    <div>
+        {% if error %}
+            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+        <h3>Panel Administracyjny</h3>
+        <form class="m-t" role="form" action="{{ path('login') }}" method="post">
+            <div class="form-group">
+                <input type="text" class="form-control" placeholder="Login" id="username" name="_username" value="{{ last_username }}" required="">
+            </div>
+            <div class="form-group">
+                <input type="password" class="form-control" placeholder="Hasło" id="password" name="_password" required="">
+            </div>
+            <button type="submit" class="btn btn-primary block full-width m-b">Zaloguj</button>
+        </form>
+        <p class="m-t"> <small>Copyright &copy; 2017</small> </p>
+    </div>
+</div>
+
+<!-- Mainly scripts -->
+<script src="{{ asset('baza/js/jquery-3.1.1.min.js') }}"></script>
+<script src="{{ asset('baza/js/bootstrap.min.js') }}"></script>
+
+</body>
+
+</html>

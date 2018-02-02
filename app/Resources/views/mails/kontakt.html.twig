@@ -1,0 +1,18 @@
+<html>
+<body>
+
+Wiadomość
+{% if name %}
+    wysłał <b>{{ name }}</b>
+{% endif %}
+{% if email %}
+    z emailem <a href="mailto:{{ email }}">{{ email }}</a>
+{% endif %}
+o treści:
+
+<p>
+    {{ message }}
+</p>
+
+</body>
+</html>

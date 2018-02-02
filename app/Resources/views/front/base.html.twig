@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon shortcut" href="{{ asset('dental1.jpg') }}">
+
+    <!--Bootstrap Framework Version 3.3.7-->
+    <link href="{{ asset('front/css/bootstrap.min.css') }}" type="text/css" rel="stylesheet">
+
+    <!--Font Awesome Version 4.6.3 -->
+    <link href="{{ asset('front/css/font-awesome.min.css') }}" type="text/css" rel="stylesheet">
+
+    <!-- Medical Icons -->
+    <link href="{{ asset('front/css/medical-icons.css') }}" type="text/css" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link href="{{ asset('front/css/vendors.css') }}" type="text/css" rel="stylesheet">
+    <link href="{{ asset('front/css/style.css') }}" type="text/css" rel="stylesheet">
+    <link href="{{ asset('front/css/components.css') }}" type="text/css" rel="stylesheet">
+
+    <!--Slider Revolution -->
+    <link href="{{ asset('front/slider-revolution/css/settings.css') }}" type="text/css" rel="stylesheet">
+    <link href="{{ asset('front/slider-revolution/css/layers.css') }}" type="text/css" rel="stylesheet">
+    <link href="{{ asset('front/slider-revolution/css/navigation.css') }}" type="text/css" rel="stylesheet">
+
+    <!--Google Fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Volkhov:400,400i" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link href="{{ asset('front/css/custom1.css') }}" type="text/css" rel="stylesheet">
+
+    <!-- Respond.js and HTML shiv provide HTML5 support in older browsers like IE9 and 8 -->
+    <!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+    <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+
+<div class="loader-backdrop">           <!-- Loader -->
+    <div class="loader">
+    </div>
+</div>
+
+<header class="header-3">           <!-- Header Style 2 -->
+    <div class="topbar">            <!-- Topbar -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6">
+                    <ul class="contact" style="float: left !important; text-align: center !important;">
+                        <li><span>Telefon: </span> {{ phone }}</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="contact" style="float: right !important; text-align: center !important;">
+                        <li><span>Kontakt: </span> {{ email }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar navbar-default">         <!-- Navigation Bar -->
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-navigation" aria-expanded="false">
+                    <span class="sr-only">Toggle Menu</span>
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="{{ path('home') }}">
+                    <h1 class="color2" style="font-size: 25px; margin: 10px 0 20px 0;">
+                            <i class="med-icon icon-i-dental"></i> Marcin Szylko
+                    </h1>
+                </a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="main-navigation">         <!-- Main Menu -->
+                <ul class="nav navbar-nav navbar-right">
+                    <li {% if app.request.get('_route') == 'home' %}class="active"{% endif %}><a href="{{ path('home') }}">Home</a></li>
+                    <li {% if app.request.get('_route') == 'oferta' %}class="active"{% endif %}><a href="{{ path('oferta') }}">Oferta</a></li>
+                    <li {% if app.request.get('_route') == 'omnie' %}class="active"{% endif %}><a href="{{ path('omnie') }}">O mnie</a></li>
+                    <li {% if app.request.get('_route') == 'opinie' %}class="active"{% endif %}><a href="{{ path('opinie') }}">Opinie</a></li>
+                    <li {% if app.request.get('_route') == 'kontakt' %}class="active"{% endif %}><a href="{{ path('kontakt') }}">Kontakt</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+{% block content %}{% endblock %}
+
+<footer class="footer-3">           <!-- Footer Style 3 -->
+    <div class="footer-pri pt-20 pb-20">            <!-- Primary Footer -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2 text-center">
+                    <div class="widget widget-about">
+                        <a href="{{ path('home') }}">Home</a>
+                        &bullet;
+                        <a href="{{ path('oferta') }}">Oferta</a>
+                        &bullet;
+                        <a href="{{ path('omnie') }}">O mnie</a>
+                        &bullet;
+                        <a href="{{ path('opinie') }}">Opinie</a>
+                        &bullet;
+                        <a href="{{ path('kontakt') }}">Kontakt</a>
+                        <hr class="hr-1">
+                        <ul class="contact">
+                            <li><i class="fa fa-phone"></i> {{ phone }}</li>
+                            <li><i class="fa fa-envelope"></i> {{ email }}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-sec">            <!-- Secondary Footer -->
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    <span>&copy; 2017 All rights Reserved. Marcin Szylko</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div id="back"><i class="fa fa-angle-up"></i></div>
+
+<!-- Modal -->
+<div class="modal fade" id="modal-video" data-open-onload="false" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><i class="fa fa-times"></i></button>
+            <div class="modal-body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="video-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not app.request.cookies.get('alert-cookies') %}
+    <!-- Permission for Setting Cookies -->
+    <div class="alert alert-dismissible alert-cookies">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-12">
+                    Ta strona używa plików cookies. Korzystanie z witryny oznacza zgodę na używanie tych plików.
+                    <button class="btn btn-primary btn-sm cookies" data-dismiss="alert" type="button">Akceptuję</button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endif %}
+
+<!-- JQuery Version 3.1.0 -->
+<script src="{{ asset('front/js/jquery.min.js') }}" type="text/javascript"></script>
+
+<!-- Bootstrap Version 3.3.7 -->
+<script src="{{ asset('front/js/bootstrap.min.js') }}" type="text/javascript"></script>
+
+<!--Slider Revolution version 5.0-->
+<script src="{{ asset('front/slider-revolution/js/jquery.themepunch.tools.min.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/slider-revolution/js/jquery.themepunch.revolution.min.js') }}" type="text/javascript"></script>
+
+<!-- Include only when working on Local system. Not required on server -->
+<script src="{{ asset('front/slider-revolution/js/extensions/revolution.extension.parallax.min.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/slider-revolution/js/extensions/revolution.extension.video.min.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/slider-revolution/js/extensions/revolution.extension.slideanims.min.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/slider-revolution/js/extensions/revolution.extension.navigation.min.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/slider-revolution/js/extensions/revolution.extension.layeranimation.min.js') }}" type="text/javascript"></script>
+
+<!-- Owl Carousel 2.0.0 -->
+<script src="{{ asset('front/js/owl.carousel.min.js') }}" type="text/javascript"></script>
+
+<!-- Bootstrap Select (Dropdown Styling) -->
+<script src="{{ asset('front/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
+
+<!-- jQuery UI (Date Picker) -->
+<script src="{{ asset('front/js/jquery-ui.min.js') }}" type="text/javascript"></script>
+
+<!-- Custom JS -->
+<script src="{{ asset('front/js/custom.js') }}" type="text/javascript"></script>
+<script src="{{ asset('front/js/script.js') }}" type="text/javascript"></script>
+<script src="http://maps.google.com/maps/api/js?key=AIzaSyDlbsZvkNOfPA-HADzpBNzPELa3dMMrwCA" type="text/javascript"></script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-108481496-1"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-108481496-1');
+</script>
+
+<script>
+    function setCookie(cname, cvalue, exdays) {
+        var d = new Date();
+        d.setTime(d.getTime() + (exdays*24*60*60*1000));
+        var expires = "expires="+ d.toUTCString();
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+    }
+    $(function () {
+        {% for type,messages in alerts %}
+            {% for message in messages %}
+                addAlert('{{ type }}', '{{ message }}');
+            {% endfor %}
+        {% endfor %}
+        $('.cookies').on('click', function(){
+            setCookie('alert-cookies',1,365);
+        });
+    });
+</script>
+
+</body>
+
+</html>

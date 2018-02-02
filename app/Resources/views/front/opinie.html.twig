@@ -1,0 +1,47 @@
+{% extends "front/base.html.twig" %}
+
+{% block title %}
+    Marcin Szylko - Opinie
+{% endblock %}
+
+{% block content %}
+    <ul class="breadcrumb">
+        <li><a href="{{ path('home') }}">Home</a></li>
+        <li class="active">Opinie</li>
+    </ul>
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center color1">Opinie</h1>
+        </div>
+    </div>
+    <div class="container mt-80">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="heading-block">
+                    <!--<h2 class="heading"><span class="color1">Opinie</span></h2>-->
+                    <p class="sub-heading">Opinie o lekarzu ze strony <a href="https://www.znanylekarz.pl/marcin-szylko/stomatolog/jelenia-gora" target="_blank">https://www.znanylekarz.pl</a></p>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="testimonial-slider">
+                    <div class="slider-items">
+                        <div>
+                            <br>
+                            <p class="testi-heading">Niesamowity stomatolog, zawsze profesjonalny, miły i uśmiechnięty, bardzo opanowany.</p>
+                            <p class="testi-text"></p>
+                        </div>
+                        <div>
+                            <br>
+                            <p class="testi-heading">Dusza człowiek. Takich nam brakuje. Dzięki niemu odzyskuję szacunek do zawodu lekarskiego.</p>
+                            <p class="testi-text"></p>
+                        </div>
+                    </div>
+                    <div class="slider-nav">
+                        <div class="left"><i class="fa fa-angle-left"></i></div>
+                        <div class="right"><i class="fa fa-angle-right"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

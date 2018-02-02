@@ -1,0 +1,17 @@
+@TODO:
++usunac kolumne attachment z tabeli visits
+-zmienc ladowanie uprawnien z bazy na sesje
+-zaszyfriwac tabele i polaczenie z myssql
+-ogarnac widok dla strony www
++zamienic danger na error
+
+@DONE:
++zrobic trigerea na usuwanie wizyt przy usuwaniu pacjenta
++zrobic podglad na widok pacjenta
++zrobic widok strony glownej - tablicy
++zrobic porzadek w css i js
++zrobic wyglad wydruku dla pacjenta
++zrobic system uprawnien
++zrobhic porzadki w widokach
++zrobhic porzadki w entity
++posprawdzac kod

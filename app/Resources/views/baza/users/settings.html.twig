@@ -1,0 +1,70 @@
+{% extends 'baza/base.html.twig' %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins animated fadeInRightBig">
+                <div class="ibox-title">Moje ustawienia</div>
+                <div class="ibox-content" id="pwd">
+                    {% for error in errors %}
+                        <div class="alert alert-danger">{{ error.message }}</div>
+                    {% endfor %}
+                    <form method="post" class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Hasło:</label>
+                            <div class="col-sm-10">
+                                <input type="password" class="form-control" id="pass" name="form[password][first]" pattern="(?=.*[0-9])(?=.*[a-zA-Z]).{6,}" title="Hasło musi zawierać co najmniej 6 znaków w tym co najmniej jedną literę oraz jedna cyfrę">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Powtórz hasło:</label>
+                            <div class="col-sm-10">
+                                <input type="password" class="form-control" name="form[password][second]" pattern="(?=.*[0-9])(?=.*[a-zA-Z]).{6,}" title="Hasło musi zawierać co najmniej 6 znaków w tym co najmniej jedną literę oraz jedna cyfrę">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Email:</label>
+                            <div class="col-sm-10">
+                                <input class="form-control" name="form[email]" value="{{ data.email|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-10 col-sm-offset-2">
+                                <div class="pwstrength_viewport_progress"></div>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">Zapisz</button>
+                                <a href="{{ path('baza') }}"><button class="btn btn-white" type="button">Anuluj</button></a>
+                            </div>
+                        </div>
+                        {{ form_row(form._token) }}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('baza/js/plugins/pwstrength/pwstrength-bootstrap.min.js') }}"></script>
+    <script src="{{ asset('baza/js/plugins/pwstrength/zxcvbn.js') }}"></script>
+    <script type="text/javascript">
+        $(function(){
+            var options = {};
+            options.ui = {
+                container: "#pwd",
+                showVerdictsInsideProgressBar: true,
+                viewports: {
+                    progress: ".pwstrength_viewport_progress"
+                }
+            };
+            options.common = {
+                debug: false
+            };
+            $('#pass').pwstrength(options);
+        });
+    </script>
+{% endblock %}

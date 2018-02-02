@@ -1,0 +1,84 @@
+{% extends "front/base.html.twig" %}
+
+{% block title %}
+    Marcin Szylko - Kontakt
+{% endblock %}
+
+{% block content %}
+    {% for error in errors %}
+        <div class="alert alert-danger">{{ error.message }}</div>
+    {% endfor %}
+    <ul class="breadcrumb">
+        <li><a href="{{ path('home') }}">Home</a></li>
+        <li class="active">Kontakt</li>
+    </ul>
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center color1">Kontakt</h1>
+        </div>
+    </div>
+    <div class="container mt-80">
+        <div class="row">
+            <div class="col-sm-4 mt-20">
+                <h3 class="heading">Adres</h3>
+                <address>
+                    <strong>Gabinet Stomatologiczny Marcin Szylko</strong><br>
+                    ul. Kopernika 3/2,<br>
+                    58-500 Jelenia Góra<br>
+                </address>
+                <ul class="contact-list contact-list-2x">
+                    <li>
+                        <i class="fa fa-phone"></i> {{ phone }}
+                    </li>
+                    <li>
+                        <i class="fa fa-envelope"></i> {{ email }}
+                    </li>
+                </ul>
+            </div>
+            <div class="col-sm-8 mt-20">
+                <h3 class="heading">Napisz do mnie</h3>
+                <form id="form main-contact-form" name="form" method="post">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input class="form-control" type="text" placeholder="Twoje imię" id="fname" name="form[fname]">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input class="form-control" type="text" placeholder="Twoje nazwisko" id="lname" name="form[lname]">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="email" placeholder="Adres e-mail" id="email" name="form[email]">
+                    </div>
+                    <div class="form-group">
+                        <input class="form-control" type="text" placeholder="Temat" id="subject" name="form[subject]" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-control" rows="5" placeholder="Wpisz wiadomość" id="message" name="form[message]" required></textarea>
+                    </div>
+                    <p id="status"></p>
+                    <div class="form-group">
+                        <button class="btn btn-primary" type="submit" name="submit"><i class="fa fa-paper-plane"></i> Wyślij</button>
+                    </div>
+                    {{ form_row(form._token) }}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-80">
+        <div class="row">
+            <div class="col-sm-12 no-gutter">
+                <div class="gmap"
+                     id="gmap"
+                     data-lat="50.9040231"
+                     data-long="15.7358221"
+                     data-info-win="<strong>Gabinet Stomatologiczny Marcin Szylko</strong><br/><span>3/2 Kopernika, 58-500 Jelenia Góra</span>">
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

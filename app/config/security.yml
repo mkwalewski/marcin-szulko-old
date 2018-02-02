@@ -1,0 +1,39 @@
+# To get started with security, check out the documentation:
+# https://symfony.com/doc/current/security.html
+security:
+    hide_user_not_found:  true
+
+    # https://symfony.com/doc/current/security.html#b-configuring-how-users-are-loaded
+    providers:
+        our_db_provider:
+          entity:
+            class: AppBundle:Users
+            property: login
+
+    firewalls:
+        # disables authentication for assets and the profiler, adapt it according to your needs
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            provider: our_db_provider
+            anonymous: ~
+            form_login:
+                login_path: /baza/login
+                check_path: /baza/login
+                default_target_path: /baza/
+            logout:
+                path:   /baza/logout
+                target: /
+            # activate different ways to authenticate
+
+            # https://symfony.com/doc/current/security.html#a-configuring-how-your-users-will-authenticate
+            #http_basic: ~
+
+            # https://symfony.com/doc/current/security/form_login_setup.html
+            #form_login: ~
+
+    encoders:
+        AppBundle\Entity\Users:
+            algorithm: bcrypt

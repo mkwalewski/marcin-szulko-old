@@ -1,0 +1,129 @@
+{% extends 'baza/base.html.twig' %}
+
+{% block stylesheet %}
+    <link href="{{ asset('baza/css/plugins/iCheck/custom.css') }}" rel="stylesheet">
+    <link href="{{ asset('baza/css/plugins/jasny/jasny-bootstrap.min.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins animated fadeInRightBig">
+                <div class="ibox-title">Edycja pacjenta</div>
+                <div class="ibox-content" id="pwd">
+                    {% for error in errors %}
+                        <div class="alert alert-danger">{{ error.message }}</div>
+                    {% endfor %}
+                    <form method="post" class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Płeć:</label>
+                            <div class="col-sm-10">
+                                <div class="i-checks"><label> <input type="radio" name="form[gender]" value="k" {% if data.gender|default("") == 'k' %}checked{% endif %} required> Kobieta</label></div>
+                                <div class="i-checks"><label> <input type="radio" name="form[gender]" value="m" {% if data.gender|default("") == 'm' %}checked{% endif %}> Mężczyzna</label></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Imię:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[first_name]" value="{{ data.first_name|default("") }}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Nazwisko:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[last_name]" value="{{ data.last_name|default("") }}" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Data urodzin:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[date_of_birth]" data-mask="99/99/9999" placeholder="dd/mm/yyyy" value="{% if data.date_of_birth %}{{ data.date_of_birth|date('d/m/Y')|default("") }}{% endif %}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Kraj:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_country]" value="{{ data.address_country|default("Polska") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Kod pocztowy:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_postal_code]" data-mask="99-999" placeholder="99-999" value="{{ data.address_postal_code|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Miasto:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_city]" value="{{ data.address_city|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Ulica:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_street]" value="{{ data.address_street|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Nr domu:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_house_number]" value="{{ data.address_house_number|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Nr mieszkania:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[address_apartment_number]" value="{{ data.address_apartment_number|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Telefon:</label>
+                            <div class="col-sm-10">
+                                <div class="input-group m-b"><span class="input-group-addon"><i class="fa fa-phone"></i></span> <input type="text" class="form-control" name="form[phone]" value="{{ data.phone|default("") }}"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Email:</label>
+                            <div class="col-sm-10">
+                                <div class="input-group m-b"><span class="input-group-addon">@</span> <input type="text" class="form-control" name="form[email]" value="{{ data.email|default("") }}"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Status:</label>
+                            <div class="col-sm-10">
+                                <input type="text" class="form-control" name="form[status]" value="{{ data.status|default("") }}">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label">Notatki:</label>
+                            <div class="col-sm-10">
+                                <textarea class="form-control" rows="10" name="form[notes]">{{ data.notes|default("") }}</textarea>
+                            </div>
+                        </div>
+                        <div class="hr-line-dashed"></div>
+                        <div class="form-group">
+                            <div class="col-sm-4 col-sm-offset-2">
+                                <button class="btn btn-primary" type="submit">Zapisz</button>
+                                <a href="{{ path('patients') }}"><button class="btn btn-white" type="button">Anuluj</button></a>
+                            </div>
+                        </div>
+                        {{ form_row(form._token) }}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('baza/js/plugins/iCheck/icheck.min.js') }}"></script>
+    <script src="{{ asset('baza/js/plugins/jasny/jasny-bootstrap.min.js') }}"></script>
+    <script>
+        $(function(){
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+        });
+    </script>
+{% endblock %}

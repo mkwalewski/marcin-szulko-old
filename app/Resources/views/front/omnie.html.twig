@@ -1,0 +1,67 @@
+{% extends "front/base.html.twig" %}
+
+{% block title %}
+    Marcin Szylko - O mnie
+{% endblock %}
+
+{% block content %}
+    <ul class="breadcrumb">
+        <li><a href="{{ path('home') }}">Home</a></li>
+        <li class="active">O mnie</li>
+    </ul>
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center color1">O mnie</h1>
+        </div>
+    </div>
+    <div class="doctor-single mt-80 mb-60">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-5">
+                    <div class="doctor-img">
+                        <img src="{{ asset('front/img/doctor-single.jpg') }}" class="img-responsive" alt="">
+                    </div>
+                    <div class="doctor-contact">
+                        <ul class="contact-list">
+                            <li>
+                                <i class="fa fa-phone"></i> {{ phone }}
+                            </li>
+                            <li>
+                                <i class="fa fa-envelope"></i> {{ email }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-sm-7">
+                    <div class="doctor-details">
+                        <h2 class="doctor-name">Marcin Szylko</h2>
+                        <h4 class="doctor-desig">lekarz stomatolog</h4>
+                        <hr class="hr-1 left">
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                        <div class="row mt-20">
+                            <div class="col-sm-6">
+                                <ul class="list-styled">
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                </ul>
+                            </div>
+                            <div class="col-sm-6">
+                                <ul class="list-styled">
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                    <li>Lorem ipsum</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+{% endblock %}

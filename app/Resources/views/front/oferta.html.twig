@@ -1,0 +1,95 @@
+{% extends "front/base.html.twig" %}
+
+{% block title %}
+    Marcin Szylko - Oferta
+{% endblock %}
+
+{% block content %}
+    <ul class="breadcrumb">
+        <li><a href="{{ path('home') }}">Home</a></li>
+        <li class="active">Oferta</li>
+    </ul>
+    <div class="page-header">
+        <div class="container">
+            <h1 class="text-center color1">Oferta</h1>
+        </div>
+    </div>
+    <div class="pt-60 pb-60">
+        <div class="container">
+            <div class="row">
+                <!--
+                <div class="col-sm-12">
+                    <h2 class="heading inverse text-center">Oferuję:</h2>
+                </div>
+                -->
+                <div class="col-sm-4">
+                    <ul class="department-list" style="color: #1696e7">
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-health-services"></i></span>
+                            <span class="list-text"><strong>Leczenie zachowawcze</strong></span>
+                        </li>
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-laboratory"></i></span>
+                            <span class="list-text"><strong>Leczenie parodontologiczne</strong></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-4">
+                    <ul class="department-list" style="color: #1696e7">
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-ear-nose-throat"></i></span>
+                            <span class="list-text"><strong>Leczenie endodontyczne</strong></span>
+                        </li>
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-dental"></i></span>
+                            <span class="list-text"><strong>Leczenie protentyczne</strong></span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-sm-4">
+                    <ul class="department-list" style="color: #1696e7">
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-surgery"></i></span>
+                            <span class="list-text"><strong>Leczenie chirurgiczne</strong></span>
+                        </li>
+                        <li style="border: 1px solid #eeeeee;">
+                            <span class="list-icon"><i class="med-icon icon-i-dermatology"></i></span>
+                            <span class="list-text"><strong>Usługi kosmetyczne</strong></span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bgcolor1 pt-60 pb-60">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="iconbox-4">
+                        <i class="med-icon icon-i-family-practice"></i>
+                        <br><br>
+                        <h4 class="heading">Rodzinna atmosfera</h4>
+                        <br>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="iconbox-4">
+                        <i class="med-icon icon-i-waiting-area"></i>
+                        <br><br>
+                        <h4 class="heading">Bez stresu, bez bólu</h4>
+                        <br>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="iconbox-4">
+                        <i class="med-icon icon-i-dental"></i>
+                        <br><br>
+                        <h4 class="heading">Kompleksowe leczenie</h4>
+                        <br>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

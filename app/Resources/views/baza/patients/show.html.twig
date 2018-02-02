@@ -1,0 +1,140 @@
+{% extends 'baza/base.html.twig' %}
+
+{% block stylesheet %}
+    <link href="{{ asset('baza/css/plugins/blueimp/css/blueimp-gallery.min.css') }}" rel="stylesheet">
+{% endblock %}
+
+{% block content %}
+    <div class="wrapper wrapper-content  animated fadeInRight">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="ibox">
+                    <div class="ibox-content">
+                        <span class="pull-left hidden-print"><a href="{{ path('patients') }}"><button class="btn btn-info">Wróć</button></a></span>
+                        <span class="pull-right hidden-print"><button class="btn btn-primary print"><i class="fa fa-print"></i>&nbsp;Drukuj</button></span>
+                        <h1 class="text-center">{{ patient.firstName }} {{ patient.lastname }}</h1>
+                        <br/><br/>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <dl class="dl-horizontal">
+                                    <dt>Płeć:</dt>
+                                    <dd>
+                                        {% if patient.gender == 'k' %}
+                                            Kobieta
+                                        {% elseif patient.gender == 'm' %}
+                                            Mężczyzna
+                                        {% endif %}
+                                    </dd>
+                                    {% if patient.dateOfBirth %}
+                                        <dt>Data urodzenia:</dt>
+                                        <dd>{{ patient.dateOfBirth|date('d-m-Y') }}</dd>
+                                    {% endif %}
+                                    {% if patient.phone %}
+                                        <dt>Telefon:</dt>
+                                        <dd><i class="fa fa-phone"></i> &nbsp; {{ patient.phone }}</dd>
+                                    {% endif %}
+                                    {% if patient.email %}
+                                        <dt>Email:</dt>
+                                        <dd><i class="fa fa-envelope"></i> &nbsp; {{ patient.email }}</dd>
+                                    {% endif %}
+                                </dl>
+                            </div>
+                            <div class="col-lg-6">
+                                <dl class="dl-horizontal">
+                                    {% if patient.addressStreet or patient.addressCity or patient.addressCountry %}
+                                        <dt>Adres:</dt>
+                                        <dd>
+                                            {% if patient.addressStreet %}
+                                                <i class="fa fa-map-marker"></i> &nbsp; {{ patient.addressStreet }} {{ patient.addressHouseNumber }}/{{ patient.addressApartmentNumber }}<br/>
+                                            {% endif %}
+                                            {% if patient.addressCity %}
+                                                {{ patient.addressPostalCode }} {{ patient.addressCity }}<br/>
+                                            {% endif %}
+                                            {% if patient.addressCountry %}
+                                                {{ patient.addressCountry }}
+                                            {% endif %}
+                                        </dd>
+                                        {% endif %}
+                                    {% if patient.status %}
+                                        <dt>Status:</dt>
+                                        <dd><span class="label label-primary">{{ patient.status|upper }}</dd>
+                                    {% endif %}
+                                </dl>
+                            </div>
+                        </div>
+                        <div class="hidden-print">
+                            <br/><br/>
+                        </div>
+                        {% if patient.notes %}
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <i class="fa fa-info-circle"></i> Notatki
+                                </div>
+                                <div class="panel-body">
+                                    <p>
+                                        {{ patient.notes }}
+                                    </p>
+                                </div>
+                            </div>
+                        {% endif %}
+                        {% if visits %}
+                            <hr/>
+                            <div class="visi1ts-list">
+                                <h3>Wizyty</h3>
+                                <div id="vertical-timeline" class="dark-timeline">
+                                    {% for visit in visits %}
+                                        {% if visit.images|length > 0 %}
+                                            {% set images = visit.images|split('|') %}
+                                        {% else %}
+                                            {% set images = [] %}
+                                        {% endif %}
+                                        <div class="vertical-timeline-block">
+                                            <div class="vertical-timeline-icon gray-bg">
+                                                <i class="fa fa-user-md"></i>
+                                            </div>
+                                            <div class="vertical-timeline-content">
+                                                <div class="pull-left">
+                                                    <b>{{ visit.date_visit|date('d F Y, H:i')|replace(months_pl) }}</b>
+                                                </div>
+                                                <div class="pull-right">
+                                                    {% if visit.status %}
+                                                        <span class="label label-primary" style="font-size: 12px">{{ visit.status|upper }}</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="clearfix"></div>
+                                                <div class="text">
+                                                    {% if visit.description  %}
+                                                        {{ visit.description }}
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    {% for image in images %}
+                                                        <a href="{{ path('visits_img',{filename: image}) }}" title="" data-gallery=""><img src="{{ path('visits_img',{filename: image}) }}" height="50px" /></a>
+                                                    {% endfor %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% endif %}
+                        <div class="text-center hidden-print">
+                            <a href="{{ path('patients') }}"><button class="btn btn-info">Wróć do listy</button></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ asset('baza/js/plugins/blueimp/jquery.blueimp-gallery.min.js') }}"></script>
+    <script>
+        $(function(){
+            $('.print').on('click', function(){
+                window.print();
+            });
+        });
+    </script>
+{% endblock %}

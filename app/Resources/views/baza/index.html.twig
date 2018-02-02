@@ -1,0 +1,46 @@
+{% extends 'baza/base.html.twig' %}
+
+{% block content %}
+    <div class="wrapper wrapper-content  animated fadeInRight">
+        <div class="row">
+            {% if security_user_roles.isGranted('ROLE_PATIENTS_VIEW') %}
+                <div class="col-sm-6">
+                    <a href="{{ path('patients') }}">
+                        <div class="widget style1 navy-bg">
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <i class="fa fa-users fa-5x"></i>
+                                </div>
+                                <div class="col-xs-8 text-right">
+                                    <span>Pacjenci</span>
+                                    <h2 class="font-bold">{{ count_patients }}</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endif %}
+            {% if security_user_roles.isGranted('ROLE_VISITS_VIEW') %}
+                <div class="col-sm-6">
+                    <a href="{{ path('visits') }}">
+                        <div class="widget style1 lazur-bg">
+                            <div class="row">
+                                <div class="col-xs-4">
+                                    <i class="fa fa-user-md fa-5x"></i>
+                                </div>
+                                <div class="col-xs-8 text-right">
+                                    <span>Wizyty</span>
+                                    <h2 class="font-bold">{{ count_visits }}</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+
+{% endblock %}
