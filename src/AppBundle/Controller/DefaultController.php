@@ -15,7 +15,6 @@ class DefaultController extends Controller
      */
     public function indexAction(Request $request)
     {
-        //var_dump($_COOKIE);
         return $this->render('front/index.html.twig', array(
             'alerts' => $request->getSession()->getFlashBag()->all(),
         ));
