@@ -13,7 +13,7 @@ class VisitsRepo extends EntityRepository
                 'count(v.id) as c'
             ))
             ->getQuery()
-            ->getOneOrNullResult(\Doctrine\ORM\Query::HYDRATE_ARRAY);
+            ->getSingleScalarResult(\Doctrine\ORM\Query::HYDRATE_ARRAY);
     }
 
     public function getVisitsWithPatient ()

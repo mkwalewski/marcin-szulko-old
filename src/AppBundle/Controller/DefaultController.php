@@ -127,8 +127,8 @@ class DefaultController extends Controller
         $countVisits = $this->getDoctrine()->getRepository('AppBundle:Visits')->countVisits();
         return $this->render('baza/index.html.twig', [
             'alerts' => $request->getSession()->getFlashBag()->all(),
-            'count_patients' => $countPatients['c'],
-            'count_visits' => $countVisits['c']
+            'count_patients' => $countPatients,
+            'count_visits' => $countVisits
         ]);
     }
 
