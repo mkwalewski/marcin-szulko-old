@@ -3,12 +3,18 @@
 use Symfony\Component\HttpFoundation\Request;
 
 /** @var \Composer\Autoload\ClassLoader $loader */
-$loader = require __DIR__.'/../vendor/autoload.php';
+if ($_SERVER['SERVER_ADDR'] == '94.152.13.96')
+    $loader = require __DIR__.'/../../marcinszylko.pl/vendor/autoload.php';
+else
+    $loader = require __DIR__.'/../vendor/autoload.php';
 if (PHP_VERSION_ID < 70000) {
-    include_once __DIR__.'/../var/bootstrap.php.cache';
+    if ($_SERVER['SERVER_ADDR'] == '94.152.13.96')
+        include_once __DIR__.'/../../marcinszylko.pl/var/bootstrap.php.cache';
+    else
+        include_once __DIR__.'/../var/bootstrap.php.cache';
 }
 
-$kernel = new AppKernel('prod', true);
+$kernel = new AppKernel('prod', false);
 if (PHP_VERSION_ID < 70000) {
     $kernel->loadClassCache();
 }
