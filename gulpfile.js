@@ -6,7 +6,7 @@ var minify = require('gulp-csso');
 gulp.task('build-css', function(){
     gulp.src([
         'public_html/front/css/bootstrap.min.css',
-        'public_html/front/css/font-awesome.min.css',
+        'public_html/front/css/font-awesome.css',
         'public_html/front/css/medical-icons.css',
         'public_html/front/css/vendors.css',
         'public_html/front/css/style.css',
@@ -31,8 +31,8 @@ gulp.task('build-js', function(){
         'public_html/front/js/jquery.min.js',
         'public_html/front/js/bootstrap.min.js',
         'public_html/front/js/owl.carousel.min.js',
-        'public_html/front/js/bootstrap-select.min.js',
-        'public_html/front/js/jquery-ui.min.js',
+        //'public_html/front/js/bootstrap-select.min.js',
+        //'public_html/front/js/jquery-ui.min.js',
         'public_html/front/js/custom.js',
         'public_html/front/js/script.js',
     ])
