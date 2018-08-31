@@ -43,13 +43,21 @@ gulp.task('build-js', function(){
     gulp.src([
         'public_html/front/slider-revolution/js/jquery.themepunch.tools.min.js',
         'public_html/front/slider-revolution/js/jquery.themepunch.revolution.min.js',
+    ])
+        .pipe(concat('slider.min.js'))
+        .pipe(uglify())
+        .pipe(gulp.dest('public_html/front/slider-revolution/js'));
+
+    gulp.src([
+        'public_html/front/slider-revolution/js/jquery.themepunch.tools.min.js',
+        'public_html/front/slider-revolution/js/jquery.themepunch.revolution.min.js',
         'public_html/front/slider-revolution/js/extensions/revolution.extension.parallax.min.js',
         'public_html/front/slider-revolution/js/extensions/revolution.extension.video.min.js',
         'public_html/front/slider-revolution/js/extensions/revolution.extension.slideanims.min.js',
         'public_html/front/slider-revolution/js/extensions/revolution.extension.navigation.min.js',
         'public_html/front/slider-revolution/js/extensions/revolution.extension.layeranimation.min.js',
     ])
-        .pipe(concat('slider.min.js'))
+        .pipe(concat('slider.loc.min.js'))
         .pipe(uglify())
         .pipe(gulp.dest('public_html/front/slider-revolution/js'));
 });
