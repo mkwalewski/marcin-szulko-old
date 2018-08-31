@@ -67,6 +67,17 @@ DirectoryIndex app.php
     </IfModule>
 </IfModule>
 
+<ifModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/gif "access 1 week"
+    ExpiresByType image/jpg "access 1 week"
+    ExpiresByType image/jpeg "access 1 week"
+    ExpiresByType image/png "access 1 week"
+    ExpiresByType text/css "access 1 week"
+    ExpiresByType text/js "access 1 week"
+    ExpiresByType application/javascript "access 1 week"
+</ifModule>
+
 <ifModule mod_gzip.c>
     mod_gzip_on Yes
     mod_gzip_dechunk Yes
