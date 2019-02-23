@@ -42,6 +42,7 @@ twig:
       security_user_roles: "@app.security_user_roles"
       phone: '%phone%'
       email: '%email%'
+      google_maps_api: 'AIzaSyCP3sYIURf2BLmFBg9kcRr4Q3mKFXZ5fOw'
       months_pl: {January:Stycznia,February:Lutego,March:Marca,April:Kwietnia,May:Maja,June:Czerwca,July:Lipca,August:Sierpnia,September:Września,October:Października,November:Listopada,December:Grudnia}
 
 # Doctrine Configuration
