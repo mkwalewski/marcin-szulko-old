@@ -1,0 +1,33 @@
+{% extends "front/base.html.twig" %}
+
+{% block title %}
+
+{% endblock %}
+
+{% block content %}
+    <ul class="breadcrumb">
+        <li><a href="{{ path('home') }}">Home</a></li>
+        <li class="active">404</li>
+    </ul>
+
+    <div class="container mb-100">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="not-found">
+                    <div class="nf-icon">
+                        <i class="fa fa-chain-broken"></i>
+                    </div>
+                    <div class="nf-text">
+                        <h2 class="heading">404</h2>
+                        <p class="font26"><span class="color1 normal">Błąd!</span> Strona której szukasz nie istnieje.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8 col-sm-offset-2 mt-60">
+                <div class="text-center">
+                    <a href="{{ path('home') }}" class="btn btn-primary">Wróć na stronę główną</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

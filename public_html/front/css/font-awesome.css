@@ -45,3 +45,7 @@
 .fa-remove:before, .fa-close:before, .fa-times:before {
     content: "\f00d"
 }
+.fa-unlink:before,
+.fa-chain-broken:before {
+    content: "\f127";
+}

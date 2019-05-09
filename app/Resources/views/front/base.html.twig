@@ -247,11 +247,13 @@
         document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
     }
     $(function () {
-        {% for type,messages in alerts %}
-            {% for message in messages %}
-                addAlert('{{ type }}', '{{ message }}');
+        {% if alerts is defined %}
+            {% for type,messages in alerts %}
+                {% for message in messages %}
+                    addAlert('{{ type }}', '{{ message }}');
+                {% endfor %}
             {% endfor %}
-        {% endfor %}
+        {% endif %}
         $('.cookies').on('click', function(){
             setCookie('alert-cookies',1,365);
         });
